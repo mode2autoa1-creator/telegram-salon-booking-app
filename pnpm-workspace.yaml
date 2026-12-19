@@ -1,0 +1,7 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# esbuild (vite, tsx) runs a harmless postinstall that verifies the binary.
+allowBuilds:
+  esbuild: true

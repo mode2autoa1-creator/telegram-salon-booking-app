@@ -1,0 +1,31 @@
+{
+  "name": "@app/server",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --import tsx src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "db:types": "node --env-file=../../.env node_modules/kysely-codegen/dist/cli/bin.js --dialect postgres --default-schema public --exclude-pattern pgmigrations --out-file src/database.d.ts"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.7.6",
+    "@types/pg": "^8.23.1",
+    "kysely-codegen": "^0.20.0"
+  },
+  "dependencies": {
+    "@app/shared": "workspace:*",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/rate-limit": "^11.3.0",
+    "exceljs": "^4.4.0",
+    "fastify": "^5.12.8",
+    "grammy": "^1.48.0",
+    "kysely": "^0.29.9",
+    "luxon": "^3.7.2",
+    "node-pg-migrate": "^9.0.0",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  }
+}
